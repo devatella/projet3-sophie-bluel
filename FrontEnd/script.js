@@ -1,7 +1,7 @@
 console.log("hello");
 
 // Récupération des images depuis l'API Swagger
-const reponse = await fetch("http://localhost:5678/api/works");
+let reponse = await fetch("http://localhost:5678/api/works");
 const works = await reponse.json();
 
 // TODO : check errors
@@ -10,26 +10,6 @@ console.log(works)
 
 // Récupération de l'élément du DOM qui accueillera les images
 const portfolioSection = document.querySelector(".gallery");
-
-/*
-// Ajout d'une image TEST
-const imageTest = works[6]
-const  imagesTest = document.createElement("img");
-
-// Création d’une balise parent
-const figureElement = document.createElement("figure");
-
-// Création des balises enfants
-const imageElement = document.createElement("img");
-imageElement.src = imageTest.imageUrl;
-const nameElement = document.createElement("figcaption");
-nameElement.innerText = imageTest.title;
-
-figureElement.appendChild(imageElement)
-figureElement.appendChild(nameElement)
-
-portfolioSection.appendChild(figureElement)
-*/
 
 function addWorks(works) {
     for (let i = 0; i < works.length; i++) {
@@ -46,6 +26,33 @@ function addWorks(works) {
         portfolioSection.appendChild(figureElement)
     }
 }
-
 addWorks(works)
-//Appel de la fonction
+/*Appel de la fonction
+
+// ETP 3 : Ajouter des filtres
+// 1. Créer les balises pour ajouter les filtres
+// section avec classe filtres
+// 4 boutons qui doivent avoir la même misen en forme que Envoyer du formulaire
+// utiliser flexbox pour aligner les filtres
+*/
+
+reponse = await fetch("http://localhost:5678/api/categories");
+const categories = await reponse.json();
+
+const filtersDiv = document.querySelector(".filters");
+/*console.log(filtersDiv)*/
+
+function addButtons(categories) {
+    let tousButton = document.createElement("button");
+    tousButton.classList.add("filter");
+    tousButton.innerText = "Tous"
+    filtersDiv.appendChild(tousButton);
+
+    for (let i = 0; i < categories.length; i++) {
+        const newButton = document.createElement("button");
+        newButton.classList.add("filter");
+        newButton.innerText = categories[i].name;
+        filtersDiv.appendChild(newButton)
+    }
+}
+addButtons(categories)
