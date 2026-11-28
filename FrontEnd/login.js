@@ -1,23 +1,5 @@
+import { storeToken } from "./user.js";
 
-// MON WORKFLOW :
-    // l'utilisateur clique sur Submit pour faire une demande de connexion :
-                // Je crée un event listener pour submit
-                // J'empêche ma page de se recharger par défaut au moment du Submit
-                // Je crée l'objet qui constitue la charge utile de ma requête
-                // J'envoie ma requête
-
-                // Fonction 3 : condition if else
-                    // - soit l'API accepte
-                    // - soit l'API refuse
-
-                // Si les données sont vraies, alors il faut recevoir le token et le stocker dans un répertoire de stockage
-                // Si les données sont fausses, il ne faut pas envoyer de token et afficher un message dans la page
-                
-
-
-// ECRITURE DU CODE JS :
-
-// Je déroule les actions à réaliser :
 
                                     // 2. Traitement de la demande par l'API
 
@@ -47,11 +29,13 @@ function ajoutListenerEnvoyerId() {
 
         if (envoyerIdSaisis.ok) {
             const data = await envoyerIdSaisis.json();
-            console.log(data);
+            // console.log(data);
+            storeToken(data);
+            window.location.href = "index.html";
+
         } else {
             console.log("req error");
         }
-
     })
 }
 
