@@ -17,7 +17,7 @@ function addWorks(works) {
         nameElement.innerText = works[i].title;
         figureElement.appendChild(imageElement)
         figureElement.appendChild(nameElement)
-        portfolioSection.appendChild(figureElement) // Rattachement des travaux à la galerie 
+        portfolioSection.appendChild(figureElement)
     }
 }
 
@@ -44,7 +44,6 @@ function myFilterFunction(e) {
     // Méthodologie d'écriture de fonction plus moderne :
     // const myFilterFunction = (e) => {
     //     console.log("test click")}
-
 
     // 1. Je définie ce qu'est une catégorie :
 
@@ -172,3 +171,20 @@ addButtons(categories)
     // Objectif : un projet testé et validé prêt pour la soutenance
 
 
+
+function ajoutListenerModeEdition() {
+    const modeEditionButton = document.querySelector(".black-ribbon button");
+    modeEditionButton.addEventListener("click", (event) => {
+        console.log("modeEditionButton click")
+    })
+}
+
+ajoutListenerModeEdition();
+
+function isConnected () {
+    const connected = true; // check token
+    if (connected) {
+        const loginElement = document.querySelector(".loginButton")
+        loginElement.innerText = "logout";
+    }
+}

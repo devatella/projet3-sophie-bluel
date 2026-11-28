@@ -248,8 +248,9 @@ footer nav ul {
 	box-shadow: 0px 3px 3px 0px rgba(0, 0, 0, 0.3);
 }
 
-.login-container form button {
+.login-container form .input-button {
 	display: flex;
+	width: 50%;
 	background-color:#1D6154;
 	border: none;
 	color:white;
@@ -264,3 +265,26 @@ footer nav ul {
 }
 
 /*message d'erreur caché dans la page*/
+
+
+/*Page d'accueil en statut connecté*/
+
+.black-ribbon {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-content: center;
+	background-color: black;
+}
+
+.black-ribbon button {
+	display : flex;
+	justify-content: center;
+	border: none;
+	background-color: black;
+	color: white;
+	font-family: Work sans;
+	font-weight: 400;
+	font-size: 16px;
+	gap: 10px;
+}
