@@ -1,4 +1,5 @@
 import { isUserLoggedIn, deleteToken} from "./user.js";
+import { modalListener } from "./modal.js";
 
 // Récupération des images depuis l'API Swagger :
 let reponse = await fetch("http://localhost:5678/api/works");
@@ -88,9 +89,10 @@ function addButtons(categories) {
         newButton.addEventListener("click", myFilterFunction);
     }
 }
-
+console.log("lecture réussie")
 if (isUserLoggedIn()) {
-    // si l'utilisateur est connecté ...
+    // si l'utilisateur est connecté ... 
+    console.log("user logged in")
     const ribbonElement = document.querySelector(".black-ribbon");
     ribbonElement.style.display = 'flex';
     const modifyButtonElement = document.querySelector(".invisible-div button");
@@ -98,7 +100,7 @@ if (isUserLoggedIn()) {
     const loginElement = document.querySelector(".loginButton");
     loginElement.innerText = "logout";
     loginElement.addEventListener("click", (event) => {deleteToken(event)});
-
+    modalListener();
 } else {
     addButtons(categories);
 } 
@@ -110,7 +112,6 @@ function addListenerEditionMode() {
     })
 }
 addListenerEditionMode();
-
 
 
 

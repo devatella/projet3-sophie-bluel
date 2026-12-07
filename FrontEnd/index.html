@@ -13,6 +13,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer">
 	<link rel="stylesheet" href="./assets/style.css">
 	<script type="module" src="./script.js"></script>
+	<script type="module" src="./modal.js"></script>
 </head>
 <body>
 <div class="black-ribbon">
@@ -49,19 +50,23 @@
 			<div class="invisible-div"></div>
 			<h2>Mes Projets</h2>
 			<div class="invisible-div">
-				<button>
+				<button id="myBtn"> <!-- Trigger/Open The Modal -->
 					<i class="fa-regular fa-pen-to-square"></i>
-					<span>Modifier</span>
-						<a href=""#modal1 class="js-modal">Ouvrir la boîte modale</a> <!--création d'une classe pour tous les liens qui recevront s'ouvrir dans une boîte modale-->
-						<aside id="modal1" class="modal" aria-hidden="true" role="dialog" aria-modal="false" aria_labelledby="title-modal" class="container-display">
-							<div class="modal-wrapper">
-								<button>Fermer la boîte modale</button>
-								<h1 id="title-modal">Galerie photos</h1>
-							</div>
-						</aside>
+					Modifier
 				</button>
 			</div>
-		</div>
+    	</div>
+		<!-- The Modal -->
+		<aside id="myModal" class="modal">
+			<!-- Modal content -->
+			<div class="modal-content">
+				<span class="close">&times;</span>
+				<p>Galerie</p>
+			</div>
+			<div class="modal-form" style="display: none;">
+				<p>Formulaire</p>
+			</div>
+		</aside>
 		<div class="filters"></div>
 		<div class="gallery">
 		</div>
@@ -88,6 +93,5 @@
 		</ul>
 	</nav>
 </footer>
-<script src="app.js"></script>
 </body>
 </html>
