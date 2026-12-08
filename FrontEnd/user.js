@@ -1,5 +1,3 @@
-
-
 export function storeToken(data) {
     localStorage.setItem("myToken", data.token);
 }

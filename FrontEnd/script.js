@@ -1,5 +1,6 @@
 import { isUserLoggedIn, deleteToken} from "./user.js";
 import { modalListener } from "./modal.js";
+import { isModalOpen } from "./modal.js";
 
 // Récupération des images depuis l'API Swagger :
 let reponse = await fetch("http://localhost:5678/api/works");
@@ -22,15 +23,7 @@ function addWorks(works) {
         portfolioSection.appendChild(figureElement)
     }
 }
-
 addWorks(works) //Appel de la fonction
-    
-
-// ETP 3 : Ajouter les filtres
-
-    // 1. Créer les balises pour ajouter les filtres
-
-// J'utilise fetch pour récupérer le bon tableau dans l'APISwagger :
 
 reponse = await fetch("http://localhost:5678/api/categories");
 const categories = await reponse.json();
@@ -47,13 +40,11 @@ function myFilterFunction(e) {
     //     console.log("test click")}
 
     // 1. Je définie ce qu'est une catégorie :
-
     const myCategory = e.target.innerText; // correspond à ce que j'obtiens quand je clique sur le bouton d'une catégorie
     console.log(`Ma categorie quand je clique sur le bouton : ${myCategory}`) // Ca marche, le texte s'affiche
 
 
     // 2. Je définie les travaux (variable) qui devront être affichés selon leur catégorie :
-
     let newWorks = works; // if (myCategory === "Tous") {
     // newWorks en blanc car cette variable n'est pas une constante
     if (myCategory !== "Tous") {
@@ -89,6 +80,7 @@ function addButtons(categories) {
         newButton.addEventListener("click", myFilterFunction);
     }
 }
+
 console.log("lecture réussie")
 if (isUserLoggedIn()) {
     // si l'utilisateur est connecté ... 
@@ -114,5 +106,38 @@ function addListenerEditionMode() {
 addListenerEditionMode();
 
 
+// To display the gallery of the modal :
+
+// The modal must be open :
+
+// Add the gallery of the modal
+
+const modalGallerySection = document.querySelector(".modal-gallery");
+
+function modalGalleryWorks(works) {
+    // Get the DOM that will host the images
+for (let i = 0; i < works.length; i++) {
+    const figureElement2 = document.createElement("figure");
+    figureElement2.classList.add("modal-gallery-figure")
+    const imageElement2 = document.createElement("img");
+    imageElement2.src = works[i].imageUrl;
+    imageElement2.classList.add("modal-gallery-image")
+    const nameElement2 = document.createElement("figcaption");
+    nameElement2.innerText = works[i].title;
+    nameElement2.classList.add("modal-gallery-figcaption")
+    figureElement2.appendChild(imageElement2);
+    figureElement2.appendChild(nameElement2);
+    modalGallerySection.appendChild(figureElement2);
+    }
+}
+
+const modalFormSection = document.querySelector(".modal-form");
+function diplayModalForm() {
+    modalFormSection.style.display = "block";
+}
+
+if (isModalOpen()) {
+modalGalleryWorks(works);
+}
 
 

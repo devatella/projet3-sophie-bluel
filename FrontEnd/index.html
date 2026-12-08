@@ -61,10 +61,22 @@
 			<!-- Modal content -->
 			<div class="modal-content">
 				<span class="close">&times;</span>
-				<p>Galerie</p>
-			</div>
-			<div class="modal-form" style="display: none;">
-				<p>Formulaire</p>
+				<h3>Galerie photo</h3>
+				<div class="modal-gallery"></div>
+				<button class="green-button">Ajouter une image</button>
+			</div>         
+			<div class="modal-form">
+				<h3>Formulaire</h3>
+				<form>
+					<fieldset>
+						<legend>Ajout photo</legend>
+						<label for="Titre">
+						<input type="image" name="nouvelle-photo" id="nouvelle-photo">
+						<input type="text" name="Titre" id="Titre">
+						<input type="text" name="Categorie" id="Categorie">
+						<input typ="submit">Valider</button>
+					</fieldset>
+				</form>
 			</div>
 		</aside>
 		<div class="filters"></div>
@@ -81,7 +93,7 @@
 			<input type="email" name="email" id="email">
 			<label for="message">Message</label>
 			<textarea name="message" id="message" cols="30" rows="10"></textarea>
-			<input type="submit" value="Envoyer">
+			<input type="submit" value="Envoyer" class="green-button">
 		</form>
 	</section>
 </main>

@@ -248,14 +248,17 @@ footer nav ul {
 	box-shadow: 0px 3px 3px 0px rgba(0, 0, 0, 0.3);
 }
 
-.login-container form .input-button {
-	display: flex;
-	width: 50%;
+.green-button {
 	background-color:#1D6154;
 	border: none;
 	color:white;
 	justify-content: center;
 	padding: 8px;
+}
+
+.login-container form .green-button {
+	display: flex;
+	width: 50%;
 	margin-top: 0px;
 	margin-bottom: 0px;
 }
@@ -334,14 +337,20 @@ footer nav ul {
 /* Modal Content/Box */
 
 .modal-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   background-color: #fefefe;
   margin: 15% auto; /* 15% from the top and centered */
   padding: 20px;
   border: 1px solid #888;
   width: 80%; /* Could be more or less, depending on screen size */
+  gap: 30px;
 }
 
 /* The Close Button */
+
 .close {
   color: #aaa;
   float: right;
@@ -356,3 +365,40 @@ footer nav ul {
   cursor: pointer;
 }
 
+
+/*Modal content*/
+
+.modal-form {
+	display: none;
+}
+
+.modal-gallery {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: left;
+  	align-items: center;
+	width: 30%;
+}
+
+.modal-gallery-figure  {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.modal-gallery-image {
+	display: flex;
+	height: 105.34px;
+	width: 76.86px;
+}
+
+.modal-gallery-figcaption {
+	display: none;
+	flex-direction: wrap;
+}
+
+.modal-content .green-button {
+	display: flex;
+}
